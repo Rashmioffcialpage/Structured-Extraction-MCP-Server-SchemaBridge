@@ -1,0 +1,73 @@
+name: Database integration tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: schemabridge
+          POSTGRES_USER: schemabridge_admin
+          POSTGRES_PASSWORD: ci-only-disposable-password
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U schemabridge_admin -d schemabridge"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Initialize temporary database and check permissions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import psycopg
+
+          password = "ci-only-disposable-password"
+          Path(".env").write_text(
+              f"POSTGRES_PASSWORD={password}\n",
+              encoding="utf-8",
+          )
+
+          with psycopg.connect(
+              host="127.0.0.1",
+              port=5434,
+              dbname="schemabridge",
+              user="schemabridge_admin",
+              password=password,
+              autocommit=True,
+          ) as connection:
+              for filename in [
+                  "sql/001_schema.sql",
+                  "sql/003_review_permissions.sql",
+                  "sql/002_permission_checks.sql",
+              ]:
+                  connection.execute(
+                      Path(filename).read_text(encoding="utf-8")
+                  )
+                  print("PASS —", filename)
+          PY
+
+      - name: Check atomic review decisions and rollback
+        run: python check_review_transactions.py
