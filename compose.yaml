@@ -1,0 +1,22 @@
+name: schemabridge
+
+services:
+  db:
+    image: postgres:16-alpine
+    pull_policy: never
+    environment:
+      POSTGRES_DB: schemabridge
+      POSTGRES_USER: schemabridge_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - schemabridge-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schemabridge_admin -d schemabridge"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  schemabridge-db:

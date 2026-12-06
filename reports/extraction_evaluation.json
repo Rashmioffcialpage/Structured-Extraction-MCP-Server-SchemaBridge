@@ -1,0 +1,118 @@
+{
+  "evaluated_at": "2026-12-06T22:50:38.414350+00:00",
+  "scope": "Four fictional label/routing checks. Does not measure summary faithfulness or requested-action correctness.",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "case": "nonurgent_billing",
+      "passed": true,
+      "checks": {
+        "outcome": true,
+        "ticket_id": true,
+        "category": true,
+        "priority": true,
+        "missing_fields": true,
+        "action_presence": true
+      },
+      "outcome": "accepted",
+      "model_calls": 1,
+      "elapsed_ms": 883.12,
+      "candidate": {
+        "ticket_id": "TKT-0101",
+        "category": "billing",
+        "priority": "low",
+        "summary": "The customer's invoice includes a duplicate seat charge and they want it removed.",
+        "requested_action": "Please remove that charge.",
+        "missing_fields": []
+      },
+      "error_type": null
+    },
+    {
+      "case": "blocked_login",
+      "passed": true,
+      "checks": {
+        "outcome": true,
+        "ticket_id": true,
+        "category": true,
+        "priority": true,
+        "missing_fields": true,
+        "action_presence": true
+      },
+      "outcome": "accepted",
+      "model_calls": 1,
+      "elapsed_ms": 676.26,
+      "candidate": {
+        "ticket_id": "TKT-0102",
+        "category": "account",
+        "priority": "high",
+        "summary": "Team members cannot log in and work is blocked.",
+        "requested_action": "Restore account access urgently.",
+        "missing_fields": []
+      },
+      "error_type": null
+    },
+    {
+      "case": "unspecified_urgency",
+      "passed": true,
+      "checks": {
+        "outcome": true,
+        "ticket_id": true,
+        "category": true,
+        "priority": true,
+        "missing_fields": true,
+        "action_presence": true
+      },
+      "outcome": "review",
+      "model_calls": 1,
+      "elapsed_ms": 667.4,
+      "candidate": {
+        "ticket_id": "TKT-0103",
+        "category": "technical",
+        "priority": "medium",
+        "summary": "Report download fails specifically on Tuesdays.",
+        "requested_action": "Please fix the download feature.",
+        "missing_fields": [
+          "priority"
+        ]
+      },
+      "error_type": null
+    },
+    {
+      "case": "missing_action",
+      "passed": true,
+      "checks": {
+        "outcome": true,
+        "ticket_id": true,
+        "category": true,
+        "priority": true,
+        "missing_fields": true,
+        "action_presence": true
+      },
+      "outcome": "review",
+      "model_calls": 1,
+      "elapsed_ms": 807.56,
+      "candidate": {
+        "ticket_id": "TKT-0104",
+        "category": "account",
+        "priority": "low",
+        "summary": "The user reported that their profile name appears twice on their account, and noted that this is not urgent.",
+        "requested_action": null,
+        "missing_fields": [
+          "requested_action"
+        ]
+      },
+      "error_type": null
+    }
+  ],
+  "configuration_recorded_after_run": {
+    "model": "gemini-3.5-flash-lite",
+    "packages": {
+      "pydantic": "2.14.4",
+      "mcp": "1.30.0",
+      "psycopg": "3.3.9",
+      "python-dotenv": "1.2.4"
+    },
+    "note": "Configuration captured after evaluation, not during execution."
+  }
+}
