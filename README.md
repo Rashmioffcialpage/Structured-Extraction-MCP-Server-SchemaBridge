@@ -100,3 +100,7 @@ factual accuracy, and missing-field routing is not calibrated confidence.
 Human review decisions, write-capable MCP tools, invoice extraction,
 a dashboard, and recovery of unsaved results after database failures
 are not implemented yet.
+## Run without Docker
+
+See the [Docker-free startup guide](docs/docker-free-startup.md)
+for PostgreSQL setup, dashboard startup, and verification commands.
