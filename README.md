@@ -103,4 +103,13 @@ are not implemented yet.
 ## Run without Docker
 
 See the [Docker-free startup guide](docs/docker-free-startup.md)
-for PostgreSQL setup, dashboard startup, and verification commands.
+for PostgreSQL setup, dashboard startup, and verification commands## Dashboard
+
+### Ticket extraction
+![Ticket extraction](screenshots/extraction.png)
+
+### Validated tickets
+![Validated tickets](screenshots/validated-tickets.png)
+
+### Human review
+![Human review](screenshots/human-review.png).
