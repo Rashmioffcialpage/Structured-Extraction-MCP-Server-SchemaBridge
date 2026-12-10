@@ -13,7 +13,7 @@ st.set_page_config(
     page_title="SchemaBridge",
     page_icon="🌉",
     layout="wide",
-)
+) 
 
 st.markdown("""
 <style>
